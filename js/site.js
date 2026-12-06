@@ -60,7 +60,7 @@
     var cnt = {}; DEP.forEach(function (d) { cnt[d[0]] = d[2]; });
     // موضع الاسم من النقطة حيث تتزاحم المدن: يسار أو يمين أو فوق، والباقي تحتها
     var SIDE = { 'Jeddah': 'l', 'Makkah': 'b', 'Taif': 'r', 'Eastern': 'u', 'Al-Ahsa': 'b', 'Northern Borders': 'u', 'Al-Jouf': 'l', 'Tabuk': 'l', 'Madinah': 'l', 'Jazan': 'l', 'Najran': 'r', 'Asir': 'l', 'Al-Baha': 'l' };
-    var dots = DEPTS.map(function (d) { var n = cnt[d[0]] || 0; return { lat: d[3], lon: d[2], label: d[0], s: SIDE[d[0]] || 'b', r: (4 + Math.sqrt(n / 6747) * 9).toFixed(1) }; });
+    var dots = DEPTS.map(function (d) { var n = cnt[d[0]] || 0; return { lat: d[3], lon: d[2], label: d[0], s: SIDE[d[0]] || 'b', r: (4 + Math.sqrt(n / 100) * 9).toFixed(1) }; });
     var K = [
       [0, { lat: 8, lon: 34, aimLat: 15, aimLon: 30, bearing: 172, tilt: 4, dist: 3.6, fov: 30 }],
       [0.38, { lat: 17, lon: 44, aimLat: 24, aimLon: 45, bearing: 175, tilt: 28, dist: 1.7, fov: 28 }],
@@ -86,7 +86,7 @@
         var o = clamp(Math.min(a <= 0 ? 1 : (p - a) / f, (b - p) / f), 0, 1);
         s.style.opacity = o; s.style.translate = '0 ' + ((1 - o) * 24).toFixed(1) + 'px'; s.classList.toggle('on', o > 0);
       });
-      var q = smooth(clamp((p - 0.34) / 0.22, 0, 1)); count.textContent = fmt(Math.round(300 * q) * 100) + (q >= 0.999 ? '+' : '');
+      var q = smooth(clamp((p - 0.34) / 0.22, 0, 1)); count.textContent = '~' + fmt(Math.round(300 * q) * 100);
       prog.style.transform = 'scaleX(' + p.toFixed(3) + ')';
     }
     if (art && art.ok) art.pose(poseAt(MOTION ? 0 : 1), true);
@@ -132,8 +132,8 @@
 
   /* ---------- الأرقام: تعد مرة واحدة حين تظهر ---------- */
   $$('[data-count]').forEach(function (b) {
-    var to = +b.dataset.count, dec = +(b.dataset.dec || 0), suf = (b.dataset.pct ? '%' : '') + (b.dataset.plus ? '+' : '');
-    var show = function (v) { b.textContent = fmt(v, dec) + suf; };
+    var to = +b.dataset.count, dec = +(b.dataset.dec || 0), pre = b.dataset.approx ? '~' : '', suf = (b.dataset.pct ? '%' : '') + (b.dataset.plus ? '+' : '');
+    var show = function (v) { b.textContent = pre + fmt(v, dec) + suf; };
     if (!MOTION || to === 0) { show(to); return; }
     var o = { v: 0 }; show(0);
     ST.create({ trigger: b, start: 'top 88%', once: true, onEnter: function () {
@@ -151,9 +151,9 @@
 
   /* ---------- الإدارات ---------- */
   (function deps() {
-    var DMAX = 7000;
+    var DMAX = 100;
     $('#deps').innerHTML = DEP.map(function (d) {
-      return '<div class="dep"><span class="nm">' + d[0] + '</span><div class="tr"><i class="base" style="width:' + (d[2] / DMAX * 100).toFixed(2) + '%"></i><i class="plc" style="width:' + (d[3] / DMAX * 100).toFixed(2) + '%"></i></div><span class="v"><b>' + '~' + fmt(Math.round(d[3]/100)*100) + '</b> / ~' + fmt(Math.round(d[2]/100)*100) + '</span></div>';
+      return '<div class="dep"><span class="nm">' + d[0] + '</span><div class="tr"><i class="base" style="width:' + (d[2] / DMAX * 100).toFixed(2) + '%"></i><i class="plc" style="width:' + (d[3] / DMAX * 100).toFixed(2) + '%"></i></div></div>';
     }).join('');
     grow($$('#deps .tr i'), '#deps', { stagger: 0.03 });
   })();
@@ -196,7 +196,7 @@
     WEEKS.forEach(function (v, i) {
       var x = xAt(i) + bw * 0.18, h = Math.max(v / MAXV * 170, v ? 2 : 0), peak = i === 5 || i === 6;
       bars.push(el('rect', { x: x, y: H0 - h, width: bw * 0.64, height: h, rx: 5, class: peak ? 'barp' : 'bar' }, svg));
-      el('text', { x: x + bw * 0.32, y: H0 - h - 8, 'text-anchor': 'middle', class: 'v' }, svg).textContent = v;
+      el('text', { x: x + bw * 0.32, y: H0 - h - 8, 'text-anchor': 'middle', class: 'v' }, svg).textContent = v ? '~' + v : '0';
       el('text', { x: x + bw * 0.32, y: H0 + 22, 'text-anchor': 'middle' }, svg).textContent = i + 1;
     });
     [[0, 4, 'Oct'], [5, 9, 'Nov'], [10, 13, 'Dec']].forEach(function (m) {
@@ -204,7 +204,7 @@
     });
     var a = xAt(6) + bw * 0.1, b = xAt(5) + bw * 0.9, by = H0 - 28 / MAXV * 170 - 34;
     var br = el('path', { d: 'M' + a + ',' + (by + 8) + ' V' + by + ' H' + b + ' V' + (by + 8), class: 'br' }, svg);
-    var note = el('text', { x: (a + b) / 2, y: by - 10, 'text-anchor': 'middle', class: 'note' }, svg); note.textContent = 'Weeks 6–7: about 55 missions (over 40%)';
+    var note = el('text', { x: (a + b) / 2, y: by - 10, 'text-anchor': 'middle', class: 'note' }, svg); note.textContent = 'Weeks 6–7: ~40% of missions';
     if (MOTION) {
       G.from(bars, { scaleY: 0, transformOrigin: '50% 100%', duration: 0.9, ease: 'power3.out', stagger: 0.05, scrollTrigger: { trigger: svg, start: 'top 80%', once: true } });
       G.from([br, note], { opacity: 0, y: 10, duration: 0.6, delay: 0.9, scrollTrigger: { trigger: svg, start: 'top 80%', once: true } });

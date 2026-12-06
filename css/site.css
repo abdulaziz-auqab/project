@@ -144,7 +144,7 @@ button { font: inherit; color: inherit; }
 
 /* الإدارات */
 .deps { display: grid; gap: 10px; }
-.dep { display: grid; grid-template-columns: 9em 1fr 8.5em; align-items: center; gap: 14px; font-size: 14px; }
+.dep { display: grid; grid-template-columns: 9em 1fr; align-items: center; gap: 14px; font-size: 14px; }
 .dep .nm { color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dep .tr { position: relative; height: 10px; }
 .dep .tr i { position: absolute; inset-block: 0; left: 0; border-radius: 6px; transform-origin: left; }
@@ -156,7 +156,7 @@ button { font: inherit; color: inherit; }
 .key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-start: 8px; }
 .key .k1 { background: rgba(243, 192, 107, .3); }
 .key .k2 { background: var(--ac); }
-@media (max-width: 600px) { .dep { grid-template-columns: 6.5em 1fr; } .dep .v { grid-column: 1 / -1; text-align: left; margin-top: -6px; font-size: 12.5px; } }
+@media (max-width: 600px) { .dep { grid-template-columns: 7em 1fr; } .dep .v { grid-column: 1 / -1; text-align: left; margin-top: -6px; font-size: 12.5px; } }
 
 /* لقطة المنتج */
 .product { display: grid; gap: 18px; justify-items: center; margin-bottom: 20px; }
@@ -253,3 +253,6 @@ button { font: inherit; color: inherit; }
 .ksa-map { direction: rtl; }
 body { font-family: 'Inter', 'IBM Plex Sans', system-ui, sans-serif; }
 .hero { padding-top: 84px; height: auto; min-height: 100svh; } .hero-t { font-size: clamp(44px, 6.4vw, 92px); }
+.concept-badge { display: inline-block; margin: 16px 0 0; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--ac); background: rgba(255, 255, 255, .06); font-size: 13px; font-weight: 500; color: var(--ac); }
+.concept-note { margin: 0 0 22px; padding: 12px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--card2); font-size: 15px; color: var(--ink2); line-height: 1.6; }
+.concept-note b { color: var(--ac); }
