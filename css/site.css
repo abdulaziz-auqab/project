@@ -257,4 +257,3 @@ body { font-family: 'Inter', 'IBM Plex Sans', system-ui, sans-serif; }
 .concept-badge { display: inline-block; margin: 16px 0 0; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--ac); background: rgba(0, 0, 0, .64); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 13px; font-weight: 500; color: var(--ac); }
 .concept-note { margin: 0 0 22px; padding: 12px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--card2); font-size: 15px; color: var(--ink2); line-height: 1.6; }
 .concept-note b { color: var(--ac); }
-.status-whisper { margin: 14px 0 0; font-size: 10px; font-weight: 400; letter-spacing: 0.01em; color: var(--mute); opacity: 0.32; line-height: 1.5; }
