@@ -257,3 +257,22 @@ body { font-family: 'Inter', 'IBM Plex Sans', system-ui, sans-serif; }
 .concept-badge { display: inline-block; margin: 16px 0 0; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--ac); background: rgba(0, 0, 0, .64); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 13px; font-weight: 500; color: var(--ac); }
 .concept-note { margin: 0 0 22px; padding: 12px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--card2); font-size: 15px; color: var(--ink2); line-height: 1.6; }
 .concept-note b { color: var(--ac); }
+
+/* Consulting & Analytics Accelerators */
+.ch-acc { max-width: var(--max); margin: 0 auto; padding: clamp(72px, 12svh, 130px) var(--pad) clamp(48px, 8svh, 88px); }
+.ch-acc .eyebrow { color: var(--ac); margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.acc-head { max-width: 780px; margin-bottom: 36px; }
+.acc-sub { color: var(--ink2); font-size: clamp(16px, 1.5vw, 20px); line-height: 1.55; margin: 14px 0 0; }
+.acc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 980px) { .acc-grid { grid-template-columns: 1fr; } }
+.acc-card { background: var(--card2); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
+.acc-card:hover { border-color: var(--ac); transform: translateY(-2px); }
+.acc-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0b1628; }
+.acc-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.acc-tag { position: absolute; bottom: 10px; right: 10px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; background: rgba(0,0,0,.72); color: #e2e8f0; border: 1px solid rgba(255,255,255,.22); }
+.acc-body { padding: 20px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
+.acc-meta { font-size: 12px; font-weight: 600; color: var(--ac); letter-spacing: .02em; }
+.acc-title { margin: 0; font-size: 20px; line-height: 1.25; color: var(--ink); }
+.acc-desc { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ink2); flex: 1; }
+.acc-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; }
+.acc-actions .btn { padding: 9px 14px; font-size: 13px; border-radius: 999px; }
