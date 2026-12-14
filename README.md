@@ -8,6 +8,7 @@
 
 | Project | Domain & Synthetic Scope | Output |
 | :--- | :--- | :--- |
+| **AI Risk, BIA & CMDB Continuity Command Center** | `18` synthetic CMDB assets, `14` ISO 31000 risks, `8` KRIs & ISO 22301 BIA/DRP outage simulator | [Live App](https://abdulaziz-auqab.github.io/ai-risk-cmdb-continuity/) · [10-Slide PDF](https://abdulaziz-auqab.github.io/ai-risk-cmdb-continuity/docs/AI_Risk_CMDB_Continuity_Deck.pdf) |
 | **VRO & Transformation Delivery Accelerator** | Vision 2030 `L0–L5` stage-gate governance (`SAR 186.5M`, 4 MECE pillars, 15 initiatives, 16 regions) & BFS DAG delay simulator | [Live App](https://abdulaziz-auqab.github.io/vro-transformation-accelerator/) · [12-Slide PDF](https://abdulaziz-auqab.github.io/vro-transformation-accelerator/docs/VRO_Executive_SteerCo_Deck.pdf) |
 | **KSA Spend Cube & Cost-Out Diagnostic** | `10,000` synthetic POs (`SAR 498.4M`), Kraljic 2×2 sourcing matrix & LCGPA local content simulator (`SAR 41.2M+` savings) | [Live App](https://abdulaziz-auqab.github.io/ksa-spend-cube-cost-out/) · [10-Slide PDF](https://abdulaziz-auqab.github.io/ksa-spend-cube-cost-out/docs/KSA_Spend_Cube_Executive_Deck.pdf) |
 | **KSA Workforce Planning & Training ROI** | `5,000` synthetic staff across 10 KSA regions, Nitaqat tracker, retirement cliff & wave-clash resolution | [Live App](https://abdulaziz-auqab.github.io/ksa-workforce-training-roi/) · [10-Slide PDF](https://abdulaziz-auqab.github.io/ksa-workforce-training-roi/docs/KSA_Workforce_Training_ROI_Deck.pdf) |
