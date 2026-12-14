@@ -86,7 +86,7 @@
         var o = clamp(Math.min(a <= 0 ? 1 : (p - a) / f, (b - p) / f), 0, 1);
         s.style.opacity = o; s.style.translate = '0 ' + ((1 - o) * 24).toFixed(1) + 'px'; s.classList.toggle('on', o > 0);
       });
-      var q = smooth(clamp((p - 0.34) / 0.22, 0, 1)); count.textContent = '~' + fmt(Math.round(300 * q) * 100);
+      var q = smooth(clamp((p - 0.34) / 0.22, 0, 1)); count.textContent = '~' + fmt(Math.round(240 * q) * 100);
       prog.style.transform = 'scaleX(' + p.toFixed(3) + ')';
     }
     if (art && art.ok) art.pose(poseAt(MOTION ? 0 : 1), true);
@@ -179,7 +179,7 @@
         s.classList.toggle('stuck', i === stuck); s.classList.toggle('wait', stuck >= 0 && i > stuck);
         $('.tg', s).textContent = i === stuck ? 'Blocking point' : stuck >= 0 && i > stuck ? 'Waiting' : 'Passed';
       });
-      out.textContent = stuck < 0 ? 'No blocker: every stage is at 3 or above, so the directorate moves to follow-up.' : 'This directorate is now working on "' + NAMES[stuck] + '"; later stages wait until it is resolved.';
+      out.textContent = stuck < 0 ? 'No blocker: every stage is at 3 or above, so the region moves to follow-up.' : 'This region is now working on "' + NAMES[stuck] + '"; later stages wait until it is resolved.';
     }
     box.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
@@ -199,12 +199,12 @@
       el('text', { x: x + bw * 0.32, y: H0 - h - 8, 'text-anchor': 'middle', class: 'v' }, svg).textContent = v ? '~' + v : '0';
       el('text', { x: x + bw * 0.32, y: H0 + 22, 'text-anchor': 'middle' }, svg).textContent = i + 1;
     });
-    [[0, 4, 'Oct'], [5, 9, 'Nov'], [10, 13, 'Dec']].forEach(function (m) {
+    [[0, 4, 'Phase 1'], [5, 9, 'Phase 2'], [10, 13, 'Phase 3']].forEach(function (m) {
       el('text', { x: (xAt(m[0]) + bw + xAt(m[1])) / 2, y: H0 + 50, 'text-anchor': 'middle' }, svg).textContent = m[2];
     });
     var a = xAt(6) + bw * 0.1, b = xAt(5) + bw * 0.9, by = H0 - 28 / MAXV * 170 - 34;
     var br = el('path', { d: 'M' + a + ',' + (by + 8) + ' V' + by + ' H' + b + ' V' + (by + 8), class: 'br' }, svg);
-    var note = el('text', { x: (a + b) / 2, y: by - 10, 'text-anchor': 'middle', class: 'note' }, svg); note.textContent = 'Weeks 6–7: ~40% of missions';
+    var note = el('text', { x: (a + b) / 2, y: by - 10, 'text-anchor': 'middle', class: 'note' }, svg); note.textContent = 'Weeks 6–7: ~33% simulated peak';
     if (MOTION) {
       G.from(bars, { scaleY: 0, transformOrigin: '50% 100%', duration: 0.9, ease: 'power3.out', stagger: 0.05, scrollTrigger: { trigger: svg, start: 'top 80%', once: true } });
       G.from([br, note], { opacity: 0, y: 10, duration: 0.6, delay: 0.9, scrollTrigger: { trigger: svg, start: 'top 80%', once: true } });
