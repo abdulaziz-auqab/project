@@ -86,7 +86,7 @@
         var o = clamp(Math.min(a <= 0 ? 1 : (p - a) / f, (b - p) / f), 0, 1);
         s.style.opacity = o; s.style.translate = '0 ' + ((1 - o) * 24).toFixed(1) + 'px'; s.classList.toggle('on', o > 0);
       });
-      var q = smooth(clamp((p - 0.34) / 0.22, 0, 1)); count.textContent = '~' + fmt(Math.round(240 * q) * 100);
+      var q = smooth(clamp((p - 0.34) / 0.22, 0, 1)); count.textContent = '~' + fmt(Math.round(300 * q) * 100);
       prog.style.transform = 'scaleX(' + p.toFixed(3) + ')';
     }
     if (art && art.ok) art.pose(poseAt(MOTION ? 0 : 1), true);

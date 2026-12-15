@@ -18,7 +18,7 @@
 
 | Module | Focus | Status | Link |
 | :--- | :--- | :--- | :--- |
-| **Multi-Region Data Pipeline** | Automated Excel-to-SQLite unification & cell-level audit lineage (`~24,000` synthetic records) | Interactive Case Study (100% Synthetic) | [View Section](https://abdulaziz-auqab.github.io/project/#leaders) |
+| **Multi-Region Data Pipeline** | Automated Excel-to-SQLite unification & cell-level audit lineage (`~30,000` synthetic records) | Interactive Case Study (100% Synthetic) | [View Section](https://abdulaziz-auqab.github.io/project/#leaders) |
 | **ADKAR Change Management Platform** | Offline-first Prosci ADKAR readiness tracker & conflict-free JSON merge | Interactive Case Study (100% Synthetic) | [View Section](https://abdulaziz-auqab.github.io/project/#adkar) · [Live App](https://abdulaziz-auqab.github.io/ADKAR-Change-Management-Platform-NIEPD/) |
 | **Regional Mission Scheduling Model** | Simulated 14-week rollout load smoothing & OSRM hub-to-hub routing (`22` synthetic routes) | Synthetic Simulation | [View Section](https://abdulaziz-auqab.github.io/project/#travel) |
 | **Event Seating & Layout Engine** | Browser-only hall photo calibration, chair detection & printable seating plans | Browser Tool Showcase | [View Section](https://abdulaziz-auqab.github.io/project/#jusoor) · [Tool](https://abdulaziz-auqab.github.io/NIEPD-Seating-System-Jusoor-Forum/) |
